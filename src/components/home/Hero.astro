@@ -1,0 +1,41 @@
+---
+import { Webhook, ListChecks, BrainCircuit, Database, UserCheck } from '@lucide/astro';
+import BrandIcon from '../ui/BrandIcon.astro';
+import { site } from '../../config/site';
+const steps = [[Webhook, 'Webhook', 'A lead arrives', 'coral'], [ListChecks, 'Validate', 'Fields are checked', 'amber'], [BrainCircuit, 'AI scoring', 'Summary and priority', 'violet'], [Database, 'CRM sync', 'Find or create contact', 'teal'], [UserCheck, 'Human approval', 'Before any email is sent', 'cyan']] as const;
+---
+<section class="hero"><div class="container grid">
+  <div>
+    <h1>{site.name}</h1>
+    <p class="role">{site.title}</p>
+    <p class="headline">{site.headline}</p>
+    <p class="lead">{site.heroText}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">View Projects</a><a class="btn" href="#contact">Contact Me</a>
+      <a class="btn" href={site.social.github} target="_blank" rel="noopener"><BrandIcon name="github" />GitHub</a>
+    </div>
+  </div>
+  <div class="stage" data-tilt>
+    <span class="mono" aria-hidden="true">{site.monogram}</span>
+    <ol aria-label="Example lead workflow">
+      {steps.map(([Icon, name, note, c], i) => <li style={`--c:var(--${c});--i:${i}`}><Icon aria-hidden="true" /><span><b>{name}</b><small>{note}</small></span></li>)}
+    </ol>
+  </div>
+</div></section>
+<style>
+  .hero { min-height: 100svh; display: flex; align-items: center; padding-block: 7rem 4rem; position: relative; isolation: isolate; overflow-x: clip; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 56px 56px; mask-image: radial-gradient(70% 60% at 70% 45%, #000, transparent); }
+  .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; }
+  h1 { font-size: clamp(2.75rem, 1.3rem + 5vw, 5rem); margin-bottom: .5rem; }
+  .role { color: var(--cyan); font-weight: 700; font-size: 1.125rem; margin-bottom: 1.5rem; }
+  .headline { color: var(--text); font-weight: 800; font-size: clamp(1.6rem, 1.15rem + 1.7vw, 2.4rem); line-height: 1.2; letter-spacing: -.02em; max-width: 20ch; text-wrap: balance; }
+  .lead { max-width: 44ch; margin-bottom: 2rem; text-wrap: balance; }
+  .stage { position: relative; transform: perspective(1100px) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -9deg)); transition: transform var(--ease); }
+  .mono { position: absolute; right: -1rem; top: -5rem; font-size: 11rem; font-weight: 800; line-height: 1; background: var(--flow); background-clip: text; color: transparent; opacity: .22; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  li { display: flex; gap: 1rem; align-items: center; width: 78%; margin-left: calc(var(--i) * 5.5%); padding: 1rem 1.25rem; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); border-radius: 28px 10px;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--c) 18%, var(--surface)), var(--surface)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), var(--shadow); animation: pulse 5s calc(var(--i) * 1s) infinite; }
+  li span { display: grid; line-height: 1.35; color: var(--text); } small { color: var(--muted); }
+  @keyframes pulse { 8% { translate: 0 -7px; filter: brightness(1.45); } 20% { translate: 0; filter: none; } }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } .stage { transform: none; } .mono { font-size: 7rem; top: -3.5rem; right: 0; } li { width: 88%; margin-left: calc(var(--i) * 3%); } }
+</style>

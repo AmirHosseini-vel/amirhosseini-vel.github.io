@@ -1,0 +1,20 @@
+---
+const steps = [
+  ['Understand', 'Understand the business problem, requirements, existing processes, and constraints.'],
+  ['Design', 'Design practical architectures with attention to security, efficiency, maintainability, and appropriate technology choices.'],
+  ['Build', 'Implement workflows, integrate APIs and AI models, and structure components for reuse.'],
+  ['Validate & Improve', 'Test realistic scenarios, identify edge cases, verify reliability, handle errors, and improve the solution.'],
+];
+---
+<section class="band section"><div class="container">
+  <h2>How I Work</h2>
+  <p>I aim for solutions that are useful, secure, efficient, and maintainable rather than unnecessarily complicated.</p>
+  <ol>{steps.map(([t, d], i) => <li><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+</div></section>
+<style>
+  .band { background: linear-gradient(120deg, rgb(167 139 250 / .12), transparent 55%), var(--bg-2); }
+  ol { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  li { border-top: 3px solid; border-image: var(--flow) 1; padding-top: 1.25rem; }
+  span { display: block; font-size: 3rem; font-weight: 800; color: var(--violet); line-height: 1.2; }
+  @media (max-width: 800px) { ol { grid-template-columns: 1fr; } li { border-top: 0; border-left: 3px solid; padding: 0 0 0 1.25rem; } }
+</style>

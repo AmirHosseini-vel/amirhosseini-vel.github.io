@@ -1,0 +1,17 @@
+:root {
+  --bg: #090e1b; --bg-2: #101827; --surface: #152238;
+  --text: #e5eaf3; --muted: #9caac0;
+  --cyan: #38bdf8; --teal: #2dd4bf; --violet: #a78bfa; --coral: #fb7185; --amber: #fbbf24;
+  --line: rgb(229 234 243 / .12);
+  --glass: rgb(21 34 56 / .62);
+  --flow: linear-gradient(100deg, var(--coral), var(--violet) 50%, var(--cyan));
+  --shadow: 0 2px 4px rgb(0 0 0 / .25), 0 18px 40px -12px rgb(0 0 0 / .55), 0 40px 80px -30px rgb(0 0 0 / .6);
+  --leaf: 56px 16px;
+  --radius: 16px;
+  --font: 'Manrope Variable', system-ui, sans-serif;
+  --h1: clamp(2.4rem, 1.4rem + 4.2vw, 5rem);
+  --h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --h3: clamp(1.2rem, 1.1rem + .5vw, 1.5rem);
+  --gap: clamp(4rem, 8vw, 8rem);
+  --ease: 260ms cubic-bezier(.2, .7, .2, 1);
+}

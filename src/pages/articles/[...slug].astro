@@ -1,0 +1,40 @@
+---
+// One route for both the index (/articles/) and every article.
+// With no published article, nothing is generated, so there is no empty blog page.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getArticles, formatDate } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  if (!articles.length) return [];
+  return [
+    { params: { slug: undefined }, props: { articles, article: null } },
+    ...articles.map((article) => ({ params: { slug: article.id }, props: { articles, article } })),
+  ];
+}
+const { articles, article } = Astro.props;
+const Content = article ? (await render(article)).Content : null;
+---
+{article && Content ? (
+  <ArticleLayout {...article.data}><Content /></ArticleLayout>
+) : (
+  <BaseLayout title="Articles" description="Technical notes on automation, APIs, and AI workflows.">
+    <section class="container section list">
+      <h1>Articles</h1>
+      {articles.map((a) => (
+        <div class="glass item">
+          <h2><a href={`/articles/${a.id}/`}>{a.data.title}</a></h2>
+          <p>{a.data.description}</p>
+          <time datetime={a.data.date.toISOString()}>{formatDate(a.data.date)}</time>
+        </div>
+      ))}
+    </section>
+  </BaseLayout>
+)}
+<style>
+  .list { padding-top: 8rem; }
+  .item { margin-top: 1.5rem; }
+  h2 { font-size: var(--h3); }
+</style>

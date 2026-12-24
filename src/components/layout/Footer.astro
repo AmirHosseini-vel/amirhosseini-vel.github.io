@@ -1,0 +1,15 @@
+---
+import { site } from '../../config/site';
+import ContactLinks from '../ui/ContactLinks.astro';
+---
+<footer>
+  <div class="container">
+    <p><strong>{site.name}</strong><br />{site.title}</p>
+    <ContactLinks />
+    <p>&copy; {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--line); background: var(--bg-2); padding-block: 3rem 1rem; }
+  footer p:last-child { margin-top: 2rem; }
+</style>

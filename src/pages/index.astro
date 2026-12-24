@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Projects from '../components/home/Projects.astro';
+import Capabilities from '../components/home/Capabilities.astro';
+import Principles from '../components/home/Principles.astro';
+import Process from '../components/home/Process.astro';
+import ContactLinks from '../components/ui/ContactLinks.astro';
+---
+<BaseLayout>
+  <Hero /><Projects /><Capabilities /><Principles /><Process />
+  <section class="container section" id="about">
+    <h2>About Me</h2>
+    <p>I'm Amir, a computer engineering student interested in software development, AI, and business automation.</p>
+    <p>I enjoy solving practical problems by combining programming, APIs, automation tools, and AI.</p>
+    <p>My focus is on building useful, reliable solutions and continuously improving the way I design, develop, and integrate automated systems.</p>
+  </section>
+  <section class="container section" id="contact">
+    <div class="glass">
+      <h2>Have an Automation Project in Mind?</h2>
+      <p>I'm always interested in discussing practical automation ideas and opportunities to build useful solutions.</p>
+      <ContactLinks />
+    </div>
+  </section>
+</BaseLayout>
+<script>import '../scripts/effects';</script>

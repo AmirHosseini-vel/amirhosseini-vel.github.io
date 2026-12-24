@@ -1,0 +1,18 @@
+---
+import { Mail, ExternalLink } from '@lucide/astro';
+import BrandIcon from './BrandIcon.astro';
+import { site, gmailUrl, mailtoUrl } from '../../config/site';
+const { github, x, xMessage, youtube, linkedin, telegram } = site.social;
+const links = [
+  { icon: 'github' as const, label: 'GitHub', href: github },
+  { icon: 'x' as const, label: 'X', href: xMessage ?? x },
+  { icon: 'youtube' as const, label: 'YouTube', href: youtube },
+  { icon: 'telegram' as const, label: 'Telegram', href: telegram },
+  { icon: null, label: 'LinkedIn', href: linkedin },
+].filter((l) => l.href);
+---
+<div class="actions">
+  <a class="btn btn-primary" href={gmailUrl} target="_blank" rel="noopener"><Mail size={20} aria-hidden="true" />Email me</a>
+  {links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.icon ? <BrandIcon name={l.icon} /> : <ExternalLink size={20} aria-hidden="true" />}{l.label}</a>)}
+  <a class="alt" href={mailtoUrl}>Use your mail app</a>
+</div>

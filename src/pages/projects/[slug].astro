@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import { CirclePlay } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandIcon from '../../components/ui/BrandIcon.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
+}
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<BaseLayout title={d.title} description={d.summary}>
+  <article class="case container" style={`--c:var(--${d.accent})`}>
+    <header>
+      <p><a href="/#projects">All projects</a></p>
+      <h1>{d.title}</h1>
+      <p>{d.summary}</p>
+      <ul class="tags" aria-label="Technology stack">{d.tags.map((t) => <li>{t}</li>)}</ul>
+      <div class="actions">
+        <a class="btn btn-primary" href={d.repo} target="_blank" rel="noopener"><BrandIcon name="github" />GitHub repository</a>
+        {d.video && <a class="btn" href={d.video} target="_blank" rel="noopener"><CirclePlay size={20} aria-hidden="true" />Watch demo on YouTube</a>}
+      </div>
+    </header>
+    <h2>Workflow architecture</h2>
+    <ol class="flow">{d.flow.map((f) => <li>{f}</li>)}</ol>
+    <div class="glass prose"><Content /></div>
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      {d.shots.map((s) => (
+        <figure><a href={s.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full image: ${s.caption}`}><img src={s.src} alt={s.caption} loading="lazy" decoding="async" /></a><figcaption>{s.caption}</figcaption></figure>
+      ))}
+    </div>
+    <p class="next">Next project: <a href={`/projects/${next.id}/`}>{next.data.title}</a></p>
+  </article>
+</BaseLayout>
+<script>import '../../scripts/effects';</script>
+<style>
+  .case { padding-block: 8rem var(--gap); }
+  h1 { font-size: clamp(2.2rem, 1.4rem + 3vw, 3.75rem); max-width: 20ch; }
+  h2 { margin-top: 4rem; }
+  ul.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tags li { padding: .1rem .8rem; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .flow { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; counter-reset: s; }
+  .flow li { counter-increment: s; flex: 1 1 9rem; padding: 1rem; font-weight: 700; border-radius: 28px 10px; border-top: 3px solid var(--c); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 20%, var(--surface)), var(--surface)); box-shadow: var(--shadow); }
+  .flow li::before { content: counter(s); display: block; color: var(--c); font-size: 1.5rem; }
+  .prose { margin-top: 3rem; color: var(--muted); }
+  .prose :global(h2) { font-size: 1.6rem; color: var(--text); margin-top: 2.5rem; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { color: var(--c); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2rem; }
+  figure { margin: 0; } figcaption { color: var(--muted); margin-top: .75rem; }
+  figure :global(img) { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #05080f; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: -6px -6px 0 -2px color-mix(in srgb, var(--c) 60%, transparent), var(--shadow); }
+  .next { margin-top: 4rem; font-size: 1.2rem; }
+</style>

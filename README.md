@@ -27,7 +27,7 @@ Each project has a dedicated case-study page with its repository, available demo
 **Requirements:** Node.js `>=22.23.4` and npm.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
@@ -40,7 +40,7 @@ npm run build
 npm run preview
 ```
 
-The production output is generated in `dist/`.
+The production output is generated in `dist/`. The deployment workflow installs dependencies with npm before building.
 
 ## Content editing
 

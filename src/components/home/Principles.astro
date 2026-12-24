@@ -1,0 +1,19 @@
+---
+import { ShieldCheck, Gauge, Wrench } from '@lucide/astro';
+const items = [
+  [ShieldCheck, 'Security & Credential Management', 'Security is part of the design, not an afterthought. I prioritize secure credential management, protected endpoints, controlled access, and keeping sensitive information out of source code and shared repositories.', ['Credential separation', 'Secure API integrations', 'Protected webhooks', 'Sensitive data protection', 'Safe public repository practices'], 'The intake webhook uses header authentication, and a request without it was tested and rejected.', 'teal'],
+  [Gauge, 'Efficient & Purposeful AI Utilization', 'I focus on using AI where it creates real value. This includes selecting appropriate models, optimizing prompts and context, validating structured outputs, and avoiding unnecessary model calls, costs, and complexity.', ['Appropriate model selection', 'Prompt design', 'Context management', 'Structured output validation', 'Efficient tool usage', 'Cost and token awareness', 'Human oversight where needed'], 'GPT-OSS 120B qualifies leads, 20B drafts emails, and model output is validated before use.', 'violet'],
+  [Wrench, 'Reliability & Maintainability', 'I emphasize building dependable systems through validation, duplicate prevention, testing, error handling, reusable components, and clear documentation.', ['Input validation', 'Duplicate prevention', 'Error handling', 'Reusable sub-workflows', 'Testing and evaluation', 'Documentation', 'Maintainable architecture'], 'A CRM sub-workflow looks up each contact by email before creating one.', 'cyan'],
+] as const;
+---
+<section class="container section">
+  <h2>My Engineering Principles</h2>
+  <div class="cols">{items.map(([Icon, t, d, list, proof, c]) => <article class="glass" style={`--c:var(--${c})`}><Icon size={36} aria-hidden="true" /><h3>{t}</h3><p>{d}</p><ul>{list.map((x) => <li>{x}</li>)}</ul><p class="proof"><b>In the projects:</b> {proof}</p></article>)}</div>
+</section>
+<style>
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  article { display: flex; flex-direction: column; padding: 2rem; border-top: 4px solid var(--c); transition: translate var(--ease); }
+  article:hover { translate: 0 -6px; } article > :global(svg) { color: var(--c); margin-bottom: 1rem; }
+  ul { padding-left: 1.1rem; } li::marker { color: var(--c); }
+  .proof { margin: auto 0 0; padding: 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--text); }
+</style>
