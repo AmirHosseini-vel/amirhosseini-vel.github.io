@@ -10,7 +10,7 @@ export const site = {
   emailSubject: 'Project Inquiry',
   social: {
     github: 'https://github.com/AmirHosseini-vel' as string | null,
-    x: null as string | null,
+    x: 'https://x.com/AmirHosseini220' as string | null,
     xMessage: null as string | null,
     youtube: null as string | null,
     linkedin: null as string | null,
